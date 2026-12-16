@@ -19,12 +19,10 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Download official libbox.aar
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Download libbox.aar from Maven
         run: |
           mkdir -p app/libs
-          gh release download -R SagerNet/sing-box -p "*libbox.aar" -O app/libs/libbox.aar
+          curl -fL "https://repo1.maven.org/maven2/io/github/nekohasekai/libbox-android/2.1.6/libbox-android-2.1.6.aar" -o app/libs/libbox.aar
           ls -lh app/libs/libbox.aar
 
       - name: Setup Gradle
