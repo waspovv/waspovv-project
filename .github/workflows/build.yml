@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p app/libs
           export PATH="$PATH:$(go env GOPATH)/bin"
-          go install github.comДsagernet/gomobile/cmd/gomobile@latest
+          go install github.comsagernet/gomobile/cmd/gomobile@latest
           go install github.com/sagernet/gomobile/cmd/gobind@latest
           gomobile init
           cd sing-box-src
