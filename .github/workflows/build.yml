@@ -11,13 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          path: sing-box-for-android
           submodules: recursive
 
       - name: Checkout sing-box core
         uses: actions/checkout@v4
         with:
           repository: SagerNet/sing-box
-          path: sing-box-src
+          path: sing-box
           fetch-depth: 0
 
       - name: Set up JDK 21
@@ -33,21 +34,22 @@ jobs:
 
       - name: Build libbox.aar
         run: |
-          mkdir -p app/libs
+          mkdir -p sing-box-for-android/app/libs
           export PATH="$PATH:$(go env GOPATH)/bin"
-          cd sing-box-src
+          cd sing-box
           make lib_install
           TARGET=$(grep -E '^[a-zA-Z0-9_-]+:' Makefile | grep -iE 'android|libbox' | head -n 1 | cut -d: -f1)
           echo "Building target: $TARGET"
           make "$TARGET"
-          find /home/runner/work -name "libbox.aar" -exec cp {} "$GITHUB_WORKSPACE/app/libs/libbox.aar" \;
-          ls -lh "$GITHUB_WORKSPACE/app/libs/libbox.aar"
+          find .. -name "libbox.aar" -exec cp {} "$GITHUB_WORKSPACE/sing-box-for-android/app/libs/libbox.aar" \;
+          ls -lh "$GITHUB_WORKSPACE/sing-box-for-android/app/libs/libbox.aar"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build APK
         run: |
+          cd sing-box-for-android
           chmod +x gradlew
           ./gradlew assembleOtherDebug
 
@@ -55,4 +57,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: WspVPN-Client
-          path: app/build/outputs/apk/other/debug/*.apk
+          path: sing-box-for-android/app/build/outputs/apk/other/debug/*.apk
+
