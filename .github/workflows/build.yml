@@ -38,8 +38,8 @@ jobs:
           go install github.com/sagernet/gomobile/cmd/gobind@latest
           gomobile init
           cd sing-box-src
-          go get github.com/sagernet/gomobile/bind
-          gomobile bind -v -androidapi 21 -target="android/arm64" -tags="with_gvisor,with_quic,with_wireguard,with_utls,with_clash_api" -o "$GITHUB_WORKSPACE/app/libs/libbox.aar" ./experimental/libbox
+          go run ./cmd/internal/build_libbox -target android -platform arm64
+          cp libbox.aar "$GITHUB_WORKSPACE/app/libs/libbox.aar"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
