@@ -35,8 +35,8 @@ jobs:
           mkdir -p app/libs
           grep -rn "libbox.aar" .github/workflows/ || true
           export PATH="$PATH:$(go env GOPATH)/bin"
-          go install Дgithub.comД/sagernet/gomobile/cmd/gomobile@latest
-          go install Дgithub.comД/sagernet/gomobile/cmd/gobind@latest
+          go install github.com/sagernet/gomobile/cmd/gomobile@latest
+          go install github.com/sagernet/gomobile/cmd/gobind@latest
           gomobile init
           cd sing-box-src
           go run ./cmd/internal/build -C /tmp/libbox-out -f android-arm64
