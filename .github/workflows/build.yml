@@ -19,14 +19,22 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Debug APK
-        run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Build libbox and APK
+        run: |
+          chmod +x gradlew
+          ./gradlew buildLibbox
+          ./gradlew assembleOtherDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: WspVPN-Client
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/other/debug/*.apk
