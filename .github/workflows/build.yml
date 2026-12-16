@@ -33,13 +33,14 @@ jobs:
       - name: Build libbox.aar
         run: |
           mkdir -p app/libs
+          grep -rn "libbox.aar" .github/workflows/ || true
           export PATH="$PATH:$(go env GOPATH)/bin"
-          go install github.com/sagernet/gomobile/cmd/gomobile@latest
-          go install github.com/sagernet/gomobile/cmd/gobind@latest
+          go install Дgithub.comД/sagernet/gomobile/cmd/gomobile@latest
+          go install Дgithub.comД/sagernet/gomobile/cmd/gobind@latest
           gomobile init
           cd sing-box-src
-          go run ./cmd/internal/build libbox -target android -platform arm64
-          find . -name "libbox.aar" -exec cp {} "$GITHUB_WORKSPACE/app/libs/libbox.aar" \;
+          go run ./cmd/internal/build -C /tmp/libbox-out -f android-arm64
+          find /tmp/libbox-out -name "*.aar" -exec cp {} "$GITHUB_WORKSPACE/app/libs/libbox.aar" \;
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
