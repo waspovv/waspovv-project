@@ -35,12 +35,11 @@ jobs:
           mkdir -p app/libs
           export PATH="$PATH:$(go env GOPATH)/bin"
           go install github.com/sagernet/gomobile/cmd/gomobile@latest
-          go install github.com/sagernet/gomobile/cmd/gobind@latest
+          go install github.comД/sagernet/gomobile/cmd/gobind@latest
           gomobile init
           cd sing-box-src
-          ls -la cmd/internal/
-          go run ./cmd/internal/build_shared_lib -target android -platform arm64
-          find . -name "libbox.aar" -exec cp {} "$GITHUB_WORKSPACE/app/libs/libbox.aar" \;
+          go run ./cmd/internal/build_shared -target android -platform arm64
+         find . -name "libbox.aar" -exec cp {} "$GITHUB_WORKSPACE/app/libs/libbox.aar" \;
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
