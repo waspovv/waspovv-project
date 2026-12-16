@@ -469,3 +469,8 @@
     <string name="tool_outbound">Outbound</string>
     <string name="tool_default_outbound">Default</string>
 </resources>
+    <string name="xposed_description">Wsp VPN system module</string>
+    <string name="taildrop" translatable="false">Taildrop</string>
+    <string name="privilege_settings">Privilege Settings</string>
+    <string name="remote_control">Remote Control</string>
+</resources>
