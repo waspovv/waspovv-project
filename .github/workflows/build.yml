@@ -32,6 +32,9 @@ jobs:
         with:
           go-version: '1.23'
 
+      - name: Install Android NDK 28
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.0.13004108"
+
       - name: Build libbox.aar
         run: |
           mkdir -p sing-box-for-android/app/libs
@@ -39,7 +42,6 @@ jobs:
           cd sing-box
           make lib_install
           make lib_android
-          find .. -name "libbox.aar" -exec cp {} "$GITHUB_WORKSPACE/sing-box-for-android/app/libs/libbox.aar" \;
           ls -lh "$GITHUB_WORKSPACE/sing-box-for-android/app/libs/libbox.aar"
 
       - name: Setup Gradle
