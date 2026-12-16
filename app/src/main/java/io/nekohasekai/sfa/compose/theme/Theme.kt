@@ -1,36 +1,37 @@
 package io.nekohasekai.sfa.compose.theme
 
 import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-private val DarkColorScheme =
+private val WspCyberColorScheme =
     darkColorScheme(
         primary = SingBoxPrimary,
-        secondary = SingBoxPrimaryLight,
+        onPrimary = Color(0xFF04130D),
+        primaryContainer = Color(0xFF0A2E22),
+        onPrimaryContainer = SingBoxPrimary,
+        secondary = WspCyanAccent,
+        onSecondary = Color(0xFF041017),
         tertiary = LogBlue,
-    )
-
-private val LightColorScheme =
-    lightColorScheme(
-        primary = SingBoxPrimary,
-        secondary = SingBoxPrimaryDark,
-        tertiary = LogBlue,
+        background = WspBgDark,
+        onBackground = Color(0xFFF0F4F8),
+        surface = WspBgDark,
+        onSurface = Color(0xFFF0F4F8),
+        surfaceVariant = WspCardDark,
+        onSurfaceVariant = Color(0xFF94A3B8),
+        surfaceContainer = WspCardDark,
+        surfaceContainerLow = Color(0xFF0D111A),
+        surfaceContainerHigh = Color(0xFF161D2C),
+        outline = WspCardBorder,
+        outlineVariant = Color(0xFF182030),
     )
 
 @Immutable
@@ -41,56 +42,35 @@ data class StatusColors(
     val info: Color,
 )
 
-private val DarkStatusColors =
+private val WspStatusColors =
     StatusColors(
-        good = Color(0xFF7CB89E),
-        medium = Color(0xFFD3A45E),
-        bad = Color(0xFFDB8A62),
-        info = Color(0xFF8FB4D6),
+        good = Color(0xFF00FFA3),
+        medium = Color(0xFFFFB800),
+        bad = Color(0xFFFF4D6D),
+        info = Color(0xFF00D4FF),
     )
 
-private val LightStatusColors =
-    StatusColors(
-        good = Color(0xFF3D8168),
-        medium = Color(0xFFA8742F),
-        bad = Color(0xFFC25E32),
-        info = Color(0xFF4A7BA6),
-    )
-
-val LocalStatusColors = staticCompositionLocalOf { LightStatusColors }
-
+val LocalStatusColors = staticCompositionLocalOf { WspStatusColors }
 @Composable
 fun Theme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    darkTheme: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme =
-        when {
-            dynamicColor && Build.VERSION.SDK_INT >= 31 -> {
-                val context = LocalContext.current
-                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-            }
-
-            darkTheme -> DarkColorScheme
-            else -> LightColorScheme
-        }
-
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as? Activity)?.window ?: return@SideEffect
             WindowCompat.getInsetsController(window, view).apply {
-                isAppearanceLightStatusBars = !darkTheme
-                isAppearanceLightNavigationBars = !darkTheme
+                isAppearanceLightStatusBars = false
+                isAppearanceLightNavigationBars = false
             }
         }
     }
 
-    CompositionLocalProvider(LocalStatusColors provides if (darkTheme) DarkStatusColors else LightStatusColors) {
+    CompositionLocalProvider(LocalStatusColors provides WspStatusColors) {
         MaterialTheme(
-            colorScheme = colorScheme,
+            colorScheme = WspCyberColorScheme,
             typography = Typography,
             shapes = Shapes,
             content = content,
