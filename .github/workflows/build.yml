@@ -38,9 +38,7 @@ jobs:
           export PATH="$PATH:$(go env GOPATH)/bin"
           cd sing-box
           make lib_install
-          TARGET=$(grep -E '^[a-zA-Z0-9_-]+:' Makefile | grep -iE 'android|libbox' | head -n 1 | cut -d: -f1)
-          echo "Building target: $TARGET"
-          make "$TARGET"
+          make lib_android
           find .. -name "libbox.aar" -exec cp {} "$GITHUB_WORKSPACE/sing-box-for-android/app/libs/libbox.aar" \;
           ls -lh "$GITHUB_WORKSPACE/sing-box-for-android/app/libs/libbox.aar"
 
@@ -58,4 +56,3 @@ jobs:
         with:
           name: WspVPN-Client
           path: sing-box-for-android/app/build/outputs/apk/other/debug/*.apk
-
